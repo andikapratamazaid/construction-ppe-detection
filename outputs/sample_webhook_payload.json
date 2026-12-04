@@ -1,0 +1,17 @@
+{
+  "site": "Site A - Tower Crane Zone",
+  "timestamp": "2026-12-04T05:47:25.315423+00:00",
+  "image": "test_00047.jpg",
+  "compliance_rate": 0.0,
+  "risk_index": 70.0,
+  "violations": [
+    {
+      "worker_id": 1,
+      "severity": "major",
+      "risk": 70,
+      "helmet_evidence": "none",
+      "vest_evidence": "no-vest",
+      "in_danger_zone": false
+    }
+  ]
+}
