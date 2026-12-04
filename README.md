@@ -1,4 +1,4 @@
-# SafeSite Vision — Construction PPE Detection & Risk Scoring
+# SafeSite Vision - Construction PPE Detection & Risk Scoring
 
 An end-to-end computer-vision project that detects personal protective
 equipment (PPE) on construction sites, decides **per worker** whether that
@@ -33,7 +33,7 @@ to factories, warehouses, and mining sites.
 
 ## Dataset
 
-**Construction Safety (gsnvb)** — a Roboflow Universe project, licence
+**Construction Safety (gsnvb)** - a Roboflow Universe project, licence
 **CC BY 4.0**, exported 25 July 2022.
 
 - 1,206 images: train 997, validation 90, test 119
