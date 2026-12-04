@@ -1,0 +1,13 @@
+# SafeSite Vision - build/run environment (versions used for this build)
+# CPU-only PyTorch: install from https://download.pytorch.org/whl/cpu
+torch==2.15.0+cpu
+torchvision==0.29.2+cpu
+ultralytics==8.4.226
+opencv-python-headless==5.1.0.95
+numpy>=2
+pandas>=2
+matplotlib>=3.8
+pyarrow>=14
+onnx>=1.16
+onnxruntime>=1.19
+streamlit==1.68.0
