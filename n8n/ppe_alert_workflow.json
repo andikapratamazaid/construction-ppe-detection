@@ -1,0 +1,225 @@
+{
+  "name": "SafeSite Vision - PPE Violation Alerts",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "ppe-results",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "11111111-1111-4111-8111-111111111111",
+      "name": "PPE Results Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -450,
+        300
+      ],
+      "notes": "POST your detection results JSON here. See n8n/README.md for the payload format and outputs/sample_webhook_payload.json for a real example produced by this project."
+    },
+    {
+      "parameters": {
+        "jsCode": "// Normalise the webhook payload and decide whether to alert.\n// Expected body: { site, timestamp, compliance_rate, risk_index,\n//                  violations: [ { worker_id, severity, risk, ... } ] }\nconst body = $json.body || $json;\nconst violations = body.violations || [];\nconst hasCritical = violations.some(v => v.severity === 'critical');\nconst lowCompliance = typeof body.compliance_rate === 'number' && body.compliance_rate < 80;\nconst alert = (hasCritical || lowCompliance) ? 'yes' : 'no';\nreturn [{\n  json: {\n    site: body.site || 'unknown site',\n    timestamp: body.timestamp || new Date().toISOString(),\n    image: body.image || '',\n    compliance_rate: body.compliance_rate,\n    risk_index: body.risk_index,\n    n_violations: violations.length,\n    n_critical: violations.filter(v => v.severity === 'critical').length,\n    violations: violations,\n    alert: alert,\n    alert_reason: hasCritical ? 'critical violation present' : (lowCompliance ? 'compliance rate below 80%' : '')\n  }\n}];"
+      },
+      "id": "22222222-2222-4222-8222-222222222222",
+      "name": "Evaluate Severity",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -200,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "cond-alert",
+              "leftValue": "={{ $json.alert }}",
+              "rightValue": "yes",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "33333333-3333-4333-8333-333333333333",
+      "name": "Alert Needed?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        60,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://example.com/replace-with-your-alert-endpoint",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"site\": \"{{ $json.site }}\",\n  \"timestamp\": \"{{ $json.timestamp }}\",\n  \"compliance_rate\": {{ $json.compliance_rate }},\n  \"risk_index\": {{ $json.risk_index }},\n  \"critical_violations\": {{ $json.n_critical }},\n  \"reason\": \"{{ $json.alert_reason }}\"\n}",
+        "options": {}
+      },
+      "id": "44444444-4444-4444-8444-444444444444",
+      "name": "SEND ALERT (connect your Telegram/Email/WhatsApp)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        340,
+        180
+      ],
+      "notes": "PLACEHOLDER. Replace the URL with your real alert channel: a Telegram Bot API sendMessage URL, an email service webhook (e.g. SendGrid/Mailgun), a WhatsApp gateway, or your own server endpoint. No credentials are stored in this workflow."
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "timestamp": "={{ $json.timestamp }}",
+            "site": "={{ $json.site }}",
+            "image": "={{ $json.image }}",
+            "compliance_rate": "={{ $json.compliance_rate }}",
+            "risk_index": "={{ $json.risk_index }}",
+            "n_violations": "={{ $json.n_violations }}",
+            "n_critical": "={{ $json.n_critical }}",
+            "alert": "={{ $json.alert }}"
+          }
+        },
+        "options": {}
+      },
+      "id": "55555555-5555-4555-8555-555555555555",
+      "name": "LOG EVENT (connect your Google Sheet)",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4,
+      "position": [
+        340,
+        430
+      ],
+      "notes": "PLACEHOLDER. Connect your Google account and pick the sheet that collects PPE audit events (one row per processed image). Columns: timestamp, site, image, compliance_rate, risk_index, n_violations, n_critical, alert. This node receives BOTH branches: every event is logged, alerts are only sent for critical / low-compliance events."
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 7 * * *"
+            }
+          ]
+        }
+      },
+      "id": "66666666-6666-4666-8666-666666666666",
+      "name": "Daily 07:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -450,
+        620
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://example.com/replace-with-your-reporting-endpoint/daily-summary",
+        "options": {}
+      },
+      "id": "77777777-7777-4777-8777-777777777777",
+      "name": "DAILY SUMMARY (connect your reporting endpoint)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -200,
+        620
+      ],
+      "notes": "PLACEHOLDER. Point this at a small reporting endpoint (or replace it with a Google Sheets read of the LOG EVENT sheet) that aggregates yesterday's rows into a daily compliance summary for the site manager."
+    }
+  ],
+  "connections": {
+    "PPE Results Webhook": {
+      "main": [
+        [
+          {
+            "node": "Evaluate Severity",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Evaluate Severity": {
+      "main": [
+        [
+          {
+            "node": "Alert Needed?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Alert Needed?": {
+      "main": [
+        [
+          {
+            "node": "SEND ALERT (connect your Telegram/Email/WhatsApp)",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "LOG EVENT (connect your Google Sheet)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "LOG EVENT (connect your Google Sheet)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Daily 07:00": {
+      "main": [
+        [
+          {
+            "node": "DAILY SUMMARY (connect your reporting endpoint)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}
