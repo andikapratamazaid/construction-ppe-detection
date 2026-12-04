@@ -1,0 +1,41 @@
+{
+  "split": "test (119 images, 715 annotated boxes)",
+  "overall": {
+    "precision": 0.8956,
+    "recall": 0.7752,
+    "mAP50": 0.8624,
+    "mAP50-95": 0.4795
+  },
+  "per_class": {
+    "helmet": {
+      "precision": 0.8801,
+      "recall": 0.9267,
+      "mAP50": 0.9217,
+      "mAP50-95": 0.5297
+    },
+    "no-helmet": {
+      "precision": 0.9114,
+      "recall": 0.4545,
+      "mAP50": 0.704,
+      "mAP50-95": 0.3261
+    },
+    "no-vest": {
+      "precision": 0.8933,
+      "recall": 0.7444,
+      "mAP50": 0.8445,
+      "mAP50-95": 0.4268
+    },
+    "person": {
+      "precision": 0.9037,
+      "recall": 0.9419,
+      "mAP50": 0.943,
+      "mAP50-95": 0.6255
+    },
+    "vest": {
+      "precision": 0.8897,
+      "recall": 0.8085,
+      "mAP50": 0.8988,
+      "mAP50-95": 0.4896
+    }
+  }
+}

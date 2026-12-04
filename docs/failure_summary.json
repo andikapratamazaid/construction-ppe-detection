@@ -1,0 +1,52 @@
+{
+  "conf_threshold": 0.25,
+  "iou_threshold": 0.5,
+  "gt_boxes_per_class": {
+    "helmet": 232,
+    "person": 241,
+    "vest": 141,
+    "no-vest": 90,
+    "no-helmet": 11
+  },
+  "missed_per_class (false negatives)": {
+    "no-vest": 24,
+    "helmet": 17,
+    "vest": 23,
+    "person": 13,
+    "no-helmet": 6
+  },
+  "false_alarms_per_class (false positives)": {
+    "vest": 9,
+    "person": 20,
+    "no-vest": 10,
+    "helmet": 20,
+    "no-helmet": 1
+  },
+  "gallery": [
+    {
+      "image": "test_00041.jpg",
+      "missed": 10,
+      "false_alarms": 4
+    },
+    {
+      "image": "test_00086.jpg",
+      "missed": 7,
+      "false_alarms": 5
+    },
+    {
+      "image": "test_00081.jpg",
+      "missed": 4,
+      "false_alarms": 5
+    },
+    {
+      "image": "test_00117.jpg",
+      "missed": 5,
+      "false_alarms": 2
+    },
+    {
+      "image": "test_00057.jpg",
+      "missed": 5,
+      "false_alarms": 0
+    }
+  ]
+}

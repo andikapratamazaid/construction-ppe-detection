@@ -1,0 +1,18 @@
+{
+  "model": "yolov8n.pt (COCO pretrained, transfer learning)",
+  "epochs": 40,
+  "imgsz": 416,
+  "batch": 32,
+  "workers": 2,
+  "device": "cpu",
+  "optimizer": "auto (ultralytics default, AdamW)",
+  "seed": 42,
+  "dataset": "construction safety gsnvb, 997 train / 90 val / 119 test images",
+  "note": "imgsz 416 chosen after a CPU speed benchmark at 640 (~0.5-0.7 s/image on this shared-vCPU VM made 640 impractical); full train split used, no subsetting.",
+  "interruption": "The build machine restarted during epoch 33; training was resumed from last.pt and completed all 40 epochs. Wall time is the sum of both segments.",
+  "wall_time_seconds": 7800.0,
+  "wall_time_minutes": 130.0,
+  "best_val_mAP50": 0.79845,
+  "best_val_epoch": 33,
+  "best_weights": "models/best.pt"
+}

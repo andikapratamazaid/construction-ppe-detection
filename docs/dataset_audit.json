@@ -1,0 +1,47 @@
+{
+  "splits": {
+    "train": {
+      "images": 997,
+      "boxes": 6385,
+      "per_class": {
+        "person": 2361,
+        "no-vest": 741,
+        "helmet": 2116,
+        "vest": 1073,
+        "no-helmet": 94
+      },
+      "skipped_degenerate_boxes": 1
+    },
+    "val": {
+      "images": 90,
+      "boxes": 623,
+      "per_class": {
+        "helmet": 195,
+        "person": 214,
+        "vest": 129,
+        "no-helmet": 24,
+        "no-vest": 61
+      },
+      "skipped_degenerate_boxes": 0
+    },
+    "test": {
+      "images": 119,
+      "boxes": 715,
+      "per_class": {
+        "helmet": 232,
+        "vest": 141,
+        "person": 241,
+        "no-vest": 90,
+        "no-helmet": 11
+      },
+      "skipped_degenerate_boxes": 0
+    }
+  },
+  "classes_yolo": [
+    "helmet",
+    "no-helmet",
+    "no-vest",
+    "person",
+    "vest"
+  ]
+}
